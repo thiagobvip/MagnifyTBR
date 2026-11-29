@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>MagnifyTBR.ico</ApplicationIcon>
+    <ApplicationManifest Condition="'$(EnableUIAccess)' == 'true'">app.uiaccess.manifest</ApplicationManifest>
+    <ApplicationManifest Condition="'$(EnableUIAccess)' != 'true'">app.manifest</ApplicationManifest>
+    <AssemblyName>MagnifyTBR</AssemblyName>
+    <RootNamespace>MagnifyTBR</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>MagnifyTBR</Product>
+    <Company>TBR</Company>
+    <Description>MagnifyTBR — Lupa personalizada para Windows usando a Windows Magnification API</Description>
+  </PropertyGroup>
+
+</Project>
