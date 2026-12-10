@@ -148,12 +148,16 @@ if (-not $sigApp.SignerCertificate) {
 }
 Write-Host "MagnifyTBR.exe assinado (Thumbprint=$($sigApp.SignerCertificate.Thumbprint), Status=$($sigApp.Status))"
 
-Write-Host '=== 6. Compilando instalador MagnifyTBR-Setup-1.0.0.exe ===' -ForegroundColor Cyan
+Write-Host '=== 6. Compilando instalador ===' -ForegroundColor Cyan
+[xml]$projXml = Get-Content -Path $csproj -Raw
+$appVersion = ($projXml.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1)
+if (-not $appVersion) { $appVersion = '1.0.0' }
+
 New-Item -ItemType Directory -Path $distDir -Force | Out-Null
-& $iscc "/DMyCertThumbprint=$($cert.Thumbprint)" $issFile
+& $iscc "/DMyAppVersion=$appVersion" "/DMyCertThumbprint=$($cert.Thumbprint)" $issFile
 if ($LASTEXITCODE -ne 0) { throw "ISCC falhou com codigo $LASTEXITCODE" }
 
-$setupExe = Join-Path $distDir 'MagnifyTBR-Setup-1.0.0.exe'
+$setupExe = Join-Path $distDir "MagnifyTBR-Setup-$appVersion.exe"
 $sigSetup = Set-AuthenticodeSignature -FilePath $setupExe -Certificate $cert -HashAlgorithm SHA256
 Write-Host "Instalador assinado (Status=$($sigSetup.Status))"
 

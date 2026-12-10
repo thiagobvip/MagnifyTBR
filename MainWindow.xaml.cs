@@ -93,6 +93,7 @@ public partial class MainWindow : Window
         WheelZoomCheck.IsChecked = s.WheelZoomEnabled;
         SelectComboValue(WheelModifierCombo, s.WheelModifier);
 
+        StartWithWindowsCheck.IsChecked = StartupService.IsEnabled();
         StartMinimizedCheck.IsChecked = s.StartMinimizedToTray;
         ShowOsdCheck.IsChecked = s.ShowOsd;
         RestoreZoomCheck.IsChecked = s.RestoreLastZoomOnStart;
@@ -203,6 +204,18 @@ public partial class MainWindow : Window
         s.WheelZoomEnabled = WheelZoomCheck.IsChecked == true;
         if (WheelModifierCombo.SelectedItem is ComboOption<WheelModifierMode> mod) s.WheelModifier = mod.Value;
         _app.ApplyAndSaveSettings();
+    }
+
+    private void OnStartWithWindowsChanged(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        bool desired = StartWithWindowsCheck.IsChecked == true;
+        if (!StartupService.SetEnabled(desired))
+        {
+            _loading = true;
+            StartWithWindowsCheck.IsChecked = StartupService.IsEnabled();
+            _loading = false;
+        }
     }
 
     private void OnGeneralSettingsChanged(object sender, RoutedEventArgs e)

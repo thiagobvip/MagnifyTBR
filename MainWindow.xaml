@@ -545,6 +545,7 @@
             <TabItem Header="Geral">
                 <StackPanel Margin="4">
                     <TextBlock Text="Interface e Bandeja do Sistema" FontWeight="SemiBold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                    <CheckBox x:Name="StartWithWindowsCheck" Content="Iniciar automaticamente ao ligar o Windows" Checked="OnStartWithWindowsChanged" Unchecked="OnStartWithWindowsChanged"/>
                     <CheckBox x:Name="StartMinimizedCheck" Content="Iniciar minimizado na bandeja do sistema (tray)" Checked="OnGeneralSettingsChanged" Unchecked="OnGeneralSettingsChanged"/>
                     <CheckBox x:Name="ShowOsdCheck" Content="Mostrar indicador discreto (OSD) ao alterar zoom ou filtro" Checked="OnGeneralSettingsChanged" Unchecked="OnGeneralSettingsChanged"/>
                     <CheckBox x:Name="RestoreZoomCheck" Content="Restaurar último nível de zoom ao abrir o programa" Checked="OnGeneralSettingsChanged" Unchecked="OnGeneralSettingsChanged"/>
