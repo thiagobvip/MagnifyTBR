@@ -1,6 +1,6 @@
 #define MyAppName "MagnifyTBR"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.1"
+  #define MyAppVersion "1.0.2"
 #endif
 #define MyAppPublisher "TBR"
 #define MyAppExeName "MagnifyTBR.exe"
@@ -64,7 +64,7 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 [Run]
 Filename: "{sys}\certutil.exe"; Parameters: "-addstore -f Root ""{app}\MagnifyTBR.cer"""; StatusMsg: "Configurando certificado de confiança (UIAccess)..."; Flags: runhidden waituntilterminated
 Filename: "{sys}\certutil.exe"; Parameters: "-addstore -f TrustedPublisher ""{app}\MagnifyTBR.cer"""; StatusMsg: "Configurando editor confiável (UIAccess)..."; Flags: runhidden waituntilterminated
-Filename: "{app}\{#MyAppExeName}"; Description: "Iniciar o {#MyAppName} agora"; Flags: nowait postinstall skipifsilent shellexec
+Filename: "{app}\{#MyAppExeName}"; Description: "Iniciar o {#MyAppName} agora"; Flags: nowait postinstall skipifsilent shellexec runasoriginaluser
 
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM {#MyAppExeName}"; Flags: runhidden waituntilterminated; RunOnceId: "KillMagnifyTBR"

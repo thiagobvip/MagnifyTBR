@@ -13,7 +13,7 @@
     <ApplicationManifest Condition="'$(EnableUIAccess)' != 'true'">app.manifest</ApplicationManifest>
     <AssemblyName>MagnifyTBR</AssemblyName>
     <RootNamespace>MagnifyTBR</RootNamespace>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Product>MagnifyTBR</Product>
     <Company>TBR</Company>
     <Description>MagnifyTBR — Lupa personalizada para Windows usando a Windows Magnification API</Description>

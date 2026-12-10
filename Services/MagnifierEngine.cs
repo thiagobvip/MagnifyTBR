@@ -83,15 +83,8 @@ internal sealed class MagnifierEngine : IDisposable
         _inputTransformChecked = true;
         try
         {
-            var (vLeft, vTop, vWidth, vHeight) = GetVirtualScreenBounds();
-            var rect = new NativeMethods.RECT
-            {
-                Left = vLeft,
-                Top = vTop,
-                Right = vLeft + vWidth,
-                Bottom = vTop + vHeight
-            };
-            _hasNativeInputTransform = NativeMethods.MagSetInputTransform(false, ref rect, ref rect);
+            // Verifica diretamente o bit TokenUIAccess do token do processo atual
+            _hasNativeInputTransform = NativeMethods.IsProcessUIAccess();
         }
         catch
         {
@@ -402,15 +395,7 @@ internal sealed class MagnifierEngine : IDisposable
         NativeMethods.MagSetFullscreenTransform(1.0f, 0, 0);
         if (_hasNativeInputTransform)
         {
-            var (vLeft, vTop, vWidth, vHeight) = GetVirtualScreenBounds();
-            var rect = new NativeMethods.RECT
-            {
-                Left = vLeft,
-                Top = vTop,
-                Right = vLeft + vWidth,
-                Bottom = vTop + vHeight
-            };
-            NativeMethods.MagSetInputTransform(false, ref rect, ref rect);
+            NativeMethods.MagSetInputTransform(false, IntPtr.Zero, IntPtr.Zero);
         }
     }
 

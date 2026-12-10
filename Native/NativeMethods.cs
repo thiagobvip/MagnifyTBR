@@ -147,6 +147,55 @@ internal static class NativeMethods
         ref RECT pRectSource,
         ref RECT pRectDest);
 
+    [DllImport("Magnification.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool MagSetInputTransform(
+        [MarshalAs(UnmanagedType.Bool)] bool fEnabled,
+        IntPtr pRectSource,
+        IntPtr pRectDest);
+
+    [DllImport("kernel32.dll")]
+    public static extern IntPtr GetCurrentProcess();
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool CloseHandle(IntPtr hObject);
+
+    [DllImport("advapi32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool OpenProcessToken(IntPtr processHandle, uint desiredAccess, out IntPtr tokenHandle);
+
+    [DllImport("advapi32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool GetTokenInformation(
+        IntPtr tokenHandle,
+        int tokenInformationClass,
+        out uint tokenInformation,
+        uint tokenInformationLength,
+        out uint returnLength);
+
+    public static bool IsProcessUIAccess()
+    {
+        const uint TOKEN_QUERY = 0x0008;
+        const int TokenUIAccess = 26;
+        if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, out IntPtr hToken))
+        {
+            return false;
+        }
+        try
+        {
+            if (GetTokenInformation(hToken, TokenUIAccess, out uint uiAccess, sizeof(uint), out _))
+            {
+                return uiAccess != 0;
+            }
+            return false;
+        }
+        finally
+        {
+            CloseHandle(hToken);
+        }
+    }
+
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool SetProcessDpiAwarenessContext(IntPtr dpiContext);
