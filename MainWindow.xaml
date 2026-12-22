@@ -147,7 +147,7 @@
         <Style TargetType="TabItem">
             <Setter Property="Foreground" Value="#94A3B8"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Padding" Value="11,8"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
@@ -557,6 +557,67 @@
                                Margin="0,0,0,12"/>
                     <TextBlock x:Name="SettingsPathText" Foreground="#64748B" FontSize="11" TextWrapping="Wrap"/>
                 </StackPanel>
+            </TabItem>
+
+            <!-- Aba 5: UIAccess / Diagnóstico -->
+            <TabItem Header="UIAccess">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4">
+                        <Border Background="#162033" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock x:Name="UiAccessStatusBadge" FontWeight="SemiBold" FontSize="13.5" Text="Verificando UIAccess..." Margin="0,0,0,6"/>
+                                <TextBlock x:Name="UiAccessPathStatus" Foreground="#CBD5E1" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                <TextBlock x:Name="UiAccessLuaStatus" Foreground="#CBD5E1" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="Como corrigir UAC desativado (EnableLUA=0)" FontWeight="SemiBold" Foreground="#38BDF8" Margin="0,0,0,6"/>
+                        <TextBlock Text="1. Abra o PowerShell como Administrador e execute o comando abaixo:" TextWrapping="Wrap" Margin="0,0,0,6"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="EnableLuaCommandBox"
+                                     IsReadOnly="True"
+                                     Background="#0B1120"
+                                     Foreground="#7DD3FC"
+                                     BorderBrush="#334155"
+                                     BorderThickness="1"
+                                     FontFamily="Consolas, Cascadia Mono, Courier New"
+                                     FontSize="11.5"
+                                     Padding="8,7"
+                                     TextWrapping="Wrap"
+                                     VerticalContentAlignment="Center"
+                                     Margin="0,0,8,0"/>
+                            <Button x:Name="CopyEnableLuaButton"
+                                    Grid.Column="1"
+                                    Content="Copiar comando"
+                                    VerticalAlignment="Center"
+                                    Click="OnCopyEnableLuaClick"/>
+                        </Grid>
+
+                        <TextBlock Text="2. (Opcional) Se não quiser popups do UAC, mantenha EnableLUA=1 e ajuste o controle deslizante para &quot;Nunca notificar&quot; nas configurações do Windows:"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,6"/>
+                        <Button Content="Abrir Configurações de UAC"
+                                HorizontalAlignment="Left"
+                                Margin="0,0,0,10"
+                                Click="OnOpenUacSettingsClick"/>
+
+                        <TextBlock Text="3. Reinicie o Windows para aplicar a alteração e abra o MagnifyTBR normalmente pelo atalho."
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,12"/>
+
+                        <Separator Background="#334155" Margin="0,4,0,10"/>
+                        <TextBlock Text="Requisitos do Windows para o modo Bordas / Centralizado" FontWeight="SemiBold" Foreground="#38BDF8" Margin="0,0,0,6"/>
+                        <TextBlock Text="• Instalado em C:\Program Files\MagnifyTBR" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,2"/>
+                        <TextBlock Text="• Assinado com o certificado confiável MagnifyTBR.cer (configurado automaticamente pelo instalador)" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,2"/>
+                        <TextBlock Text="• UAC ativo no Registro (EnableLUA=1)" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,2"/>
+                        <TextBlock Text="• Aberto normalmente pelo Explorer/atalho (evite &quot;Executar como administrador&quot;)" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,2"/>
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
         </TabControl>
 

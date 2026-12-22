@@ -26,6 +26,7 @@ public partial class MainWindow : Window
         _loading = true;
         InitializeComponent();
         Icon = IconFactory.CreateWindowIcon();
+        EnableLuaCommandBox.Text = "Set-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" -Name \"EnableLUA\" -Value 1";
         PopulateCombos();
         LoadFromSettings();
         UpdateLiveStatus();
@@ -116,6 +117,70 @@ public partial class MainWindow : Window
         LiveStatusText.Text = $"Zoom: {pct}% · Filtro: {filterLabel}{pausedLabel}{uiAccessLabel}";
         PauseButton.Content = _app.IsPaused ? "Retomar" : "Pausar";
         UpdateTrackingWarning();
+        UpdateUIAccessTab();
+    }
+
+    private void UpdateUIAccessTab()
+    {
+        if (UiAccessStatusBadge is null) return;
+
+        if (_app.HasNativeInputTransform)
+        {
+            UiAccessStatusBadge.Text = "● UIAccess ativo — modos Bordas e Centralizado liberados";
+            UiAccessStatusBadge.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x34, 0xD3, 0x99));
+        }
+        else
+        {
+            string diag = NativeMethods.GetUIAccessDiagnostic();
+            UiAccessStatusBadge.Text = $"● UIAccess inativo ({diag})";
+            UiAccessStatusBadge.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xFB, 0xBF, 0x24));
+        }
+
+        bool inProtectedDir = NativeMethods.IsInstalledInProtectedDir();
+        string exePath = Environment.ProcessPath ?? "desconhecido";
+        UiAccessPathStatus.Text = inProtectedDir
+            ? $"✓ Local protegido: {exePath}"
+            : $"✗ Fora de Program Files: {exePath}";
+
+        int? lua = NativeMethods.GetEnableLuaValue();
+        UiAccessLuaStatus.Text = lua switch
+        {
+            1 => "✓ Registro EnableLUA = 1 (UAC habilitado)",
+            0 => "✗ Registro EnableLUA = 0 (UAC desativado — bloqueia UIAccess)",
+            _ => "? Registro EnableLUA não pôde ser lido"
+        };
+    }
+
+    private void OnCopyEnableLuaClick(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            System.Windows.Clipboard.SetText(EnableLuaCommandBox.Text);
+            CopyEnableLuaButton.Content = "Copiado!";
+            var timer = new System.Windows.Threading.DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(1500)
+            };
+            timer.Tick += (_, _) =>
+            {
+                timer.Stop();
+                CopyEnableLuaButton.Content = "Copiar comando";
+            };
+            timer.Start();
+        }
+        catch { }
+    }
+
+    private void OnOpenUacSettingsClick(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("UserAccountControlSettings.exe")
+            {
+                UseShellExecute = true
+            });
+        }
+        catch { }
     }
 
     private void UpdateTrackingWarning()
