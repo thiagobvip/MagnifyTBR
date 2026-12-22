@@ -111,8 +111,9 @@ if (-not $iscc) {
 Write-Host "ISCC encontrado: $iscc"
 
 Write-Host '=== 3. Criando/reutilizando certificado de assinatura (CurrentUser\My) ===' -ForegroundColor Cyan
+$minNotBefore = [datetime]::new(2025, 1, 1)
 $cert = Get-ChildItem Cert:\CurrentUser\My |
-    Where-Object { $_.Subject -eq $certSubject -and $_.HasPrivateKey } |
+    Where-Object { $_.Subject -eq $certSubject -and $_.HasPrivateKey -and $_.NotBefore -le $minNotBefore } |
     Sort-Object NotAfter -Descending |
     Select-Object -First 1
 
@@ -124,10 +125,11 @@ if (-not $cert) {
         -KeyExportPolicy NonExportable `
         -KeyLength 2048 `
         -HashAlgorithm SHA256 `
-        -NotAfter (Get-Date).AddYears(5)
-    Write-Host "Certificado criado: $($cert.Thumbprint)"
+        -NotBefore ([datetime]::new(2024, 1, 1)) `
+        -NotAfter ([datetime]::new(2036, 1, 1))
+    Write-Host "Certificado criado: $($cert.Thumbprint) (Validade: $($cert.NotBefore.ToString('yyyy-MM-dd')) ate $($cert.NotAfter.ToString('yyyy-MM-dd')))"
 } else {
-    Write-Host "Reutilizando certificado: $($cert.Thumbprint)"
+    Write-Host "Reutilizando certificado: $($cert.Thumbprint) (Validade: $($cert.NotBefore.ToString('yyyy-MM-dd')) ate $($cert.NotAfter.ToString('yyyy-MM-dd')))"
 }
 
 Export-Certificate -Cert $cert -FilePath $cerFile -Force | Out-Null

@@ -196,6 +196,39 @@ internal static class NativeMethods
         }
     }
 
+    public static string GetUIAccessDiagnostic()
+    {
+        var reasons = new System.Collections.Generic.List<string>();
+
+        string exePath = Environment.ProcessPath ?? string.Empty;
+        string pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+        string pf86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+        bool inProtectedDir =
+            (!string.IsNullOrEmpty(pf) && exePath.StartsWith(pf, StringComparison.OrdinalIgnoreCase)) ||
+            (!string.IsNullOrEmpty(pf86) && exePath.StartsWith(pf86, StringComparison.OrdinalIgnoreCase));
+        if (!inProtectedDir)
+        {
+            reasons.Add("fora de Program Files");
+        }
+
+        try
+        {
+            using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System", false);
+            if (key?.GetValue("EnableLUA") is int lua && lua == 0)
+            {
+                reasons.Add("UAC desativado (EnableLUA=0)");
+            }
+        }
+        catch { }
+
+        if (reasons.Count == 0)
+        {
+            reasons.Add("certificado não confiável, relógio do sistema ou abertura fora do Explorer");
+        }
+
+        return string.Join("; ", reasons);
+    }
+
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool SetProcessDpiAwarenessContext(IntPtr dpiContext);

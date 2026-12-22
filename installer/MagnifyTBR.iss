@@ -1,6 +1,6 @@
 #define MyAppName "MagnifyTBR"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.2"
+  #define MyAppVersion "1.0.3"
 #endif
 #define MyAppPublisher "TBR"
 #define MyAppExeName "MagnifyTBR.exe"

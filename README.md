@@ -29,7 +29,7 @@ Lupa personalizada em tela cheia para **Windows 10/11 (x64)** construída em **C
 
 ## Instalação
 
-Baixe o instalador `MagnifyTBR-Setup-1.0.2.exe` (ou a versão mais recente) na aba **Releases** e execute-o no Windows 10/11 (64-bit).
+Baixe o instalador `MagnifyTBR-Setup-1.0.3.exe` (ou a versão mais recente) na aba **Releases** e execute-o no Windows 10/11 (64-bit).
 
 O instalador é autocontido (não exige instalação prévia do .NET), instala em `C:\Program Files\MagnifyTBR\`, configura o certificado público local para habilitar `UIAccess` (`MagSetInputTransform`) e registra o desinstalador em *Configurações → Aplicativos Instalados*.
 

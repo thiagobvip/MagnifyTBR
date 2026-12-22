@@ -122,7 +122,8 @@ public partial class MainWindow : Window
     {
         if (!_app.HasNativeInputTransform && _app.Settings.TrackingMode != TrackingMode.Proportional)
         {
-            TrackingWarningText.Text = "Sem UIAccess (instalado em Program Files e assinado), o Windows bloqueia MagSetInputTransform. O MagnifyTBR está usando o alinhamento Proporcional 1:1 automaticamente para manter cliques precisos.";
+            string diag = NativeMethods.GetUIAccessDiagnostic();
+            TrackingWarningText.Text = $"Sem UIAccess ({diag}), o Windows bloqueia MagSetInputTransform. O MagnifyTBR está usando o alinhamento Proporcional 1:1 automaticamente para manter cliques precisos.";
             TrackingWarningText.Visibility = Visibility.Visible;
         }
         else
